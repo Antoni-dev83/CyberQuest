@@ -2,133 +2,849 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Misja 01 – Polowanie na phishing | CyberQuest</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPERACJA PHANTOM | CyberQuest</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+:root{
+ --bg:#08131d;
+ --panel:#101f2b;
+ --panel2:#172b39;
+ --line:#294657;
+ --green:#42e6a3;
+ --red:#ff6677;
+ --yellow:#ffc96b;
+ --blue:#65baff;
+}
+.phantom{
+ max-width:1200px;margin:25px auto;padding:15px;
+ color:#e8f2f6;
+}
+.phantom *{box-sizing:border-box}
+.phantom h1,.phantom h2,.phantom h3{color:#f2f7fa}
+.phantom button{font:inherit}
+.ph-box{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:15px;padding:20px;margin-bottom:16px;
+}
+.ph-muted{color:#9eb3c0}
+.ph-label{
+ color:var(--green);font-size:12px;
+ letter-spacing:2px;font-weight:bold;
+}
+.ph-header{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;flex-wrap:wrap;
+}
+.ph-stat{
+ background:var(--panel2);border:1px solid var(--line);
+ padding:12px 17px;border-radius:11px;
+}
+.ph-stat strong{font-size:23px;color:var(--green)}
+.ph-bar{
+ height:9px;background:#243744;border-radius:20px;
+ overflow:hidden;margin:17px 0;
+}
+.ph-bar div{height:100%;width:0;background:var(--green);transition:.3s}
+.ph-nav{
+ display:grid;grid-template-columns:repeat(7,1fr);
+ gap:7px;margin-bottom:18px;
+}
+.ph-nav button{
+ background:var(--panel2);border:1px solid var(--line);
+ color:#9eb3c0;padding:11px 5px;border-radius:9px;
+ font-size:12px;cursor:default;
+}
+.ph-nav button.active{border-color:var(--green);color:var(--green)}
+.ph-nav button.done{color:var(--green);border-color:#347d60}
+.ph-btn{
+ background:var(--green);color:#08251c;
+ border:0;border-radius:9px;padding:12px 17px;
+ font-weight:bold;cursor:pointer;
+}
+.ph-btn.secondary{
+ background:#263e4d;color:#eef6fa;border:1px solid #486476;
+}
+.ph-btn.danger{background:#71313d;color:white}
+.ph-btn:disabled{opacity:.4;cursor:not-allowed}
+.ph-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.ph-hidden{display:none!important}
+.ph-grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:12px;
+}
+.ph-card{
+ background:var(--panel2);border:1px solid var(--line);
+ border-radius:12px;padding:15px;
+}
+.ph-card h3{margin-top:5px}
+.ph-icon{font-size:29px}
+.ph-alert{
+ padding:15px;background:#382c20;
+ border:1px solid #80603b;border-radius:11px;
+ margin:14px 0;line-height:1.6;color:#ffdfb1;
+}
+.ph-good{
+ background:#17372e;border:1px solid #34775b;
+ border-radius:10px;padding:14px;margin-top:14px;line-height:1.6;
+}
+.ph-bad{
+ background:#3b252d;border:1px solid #914653;
+ border-radius:10px;padding:14px;margin-top:14px;line-height:1.6;
+}
+.ph-mail{
+ width:100%;text-align:left;background:var(--panel2);
+ border:1px solid var(--line);border-radius:10px;
+ color:#e8f2f6;padding:14px;margin:7px 0;cursor:pointer;
+}
+.ph-mail:hover,.ph-mail.active{border-color:var(--green)}
+.ph-mail small{display:block;color:#9eb3c0;margin-top:5px}
+.ph-mail-status{display:block;color:var(--green);margin-top:7px;font-weight:bold}
+.ph-email{
+ background:#edf1f3;color:#1c303b;
+ padding:20px;border-radius:12px;line-height:1.6;
+}
+.ph-email h3{color:#193d50}
+.ph-choice{
+ width:100%;display:block;text-align:left;
+ background:var(--panel2);color:#e8f2f6;
+ border:1px solid var(--line);border-radius:9px;
+ padding:13px;margin:8px 0;cursor:pointer;
+}
+.ph-choice:hover,.ph-choice.selected{border-color:var(--green)}
+.ph-browser{
+ background:#e9eef1;color:#1c303b;
+ border-radius:12px;overflow:hidden;
+}
+.ph-browser-top{
+ background:#d5dfe4;padding:11px;
+ display:flex;gap:10px;align-items:center;
+}
+.ph-address{
+ background:white;padding:10px;border-radius:7px;
+ flex:1;overflow-wrap:anywhere;font-size:13px;
+}
+.ph-browser-body{padding:20px;min-height:180px}
+.ph-browser-body h3{color:#163d50}
+.ph-browser-body p{color:#344b56}
+.ph-browser-body input{
+ width:100%;padding:10px;border:1px solid #c5d0d6;
+ border-radius:6px;margin:5px 0;
+}
+.ph-browser-body button{
+ padding:10px;background:#bd3e4a;color:white;
+ border:0;border-radius:7px;
+}
+.ph-log{
+ background:var(--panel2);border-left:3px solid var(--blue);
+ padding:12px;margin:8px 0;border-radius:0 8px 8px 0;
+}
+.ph-evidence{
+ background:var(--panel2);border:1px solid var(--line);
+ border-radius:10px;padding:13px;margin:8px 0;
+}
+.ph-evidence.found{border-color:var(--green)}
+.ph-evidence label{display:flex;gap:10px;align-items:flex-start}
+.ph-evidence input{accent-color:var(--green);margin-top:4px}
+.ph-board{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:10px;
+}
+.ph-board-item{
+ border:1px solid var(--line);background:var(--panel2);
+ border-radius:10px;padding:13px;
+}
+.ph-board-item select{
+ width:100%;padding:9px;margin-top:8px;
+ border-radius:7px;background:#e8eef1;color:#172c39;
+}
+.ph-timer{
+ font-size:26px;font-weight:bold;color:var(--yellow);
+}
+.ph-meter{
+ height:12px;background:#263a46;border-radius:20px;overflow:hidden;
+}
+.ph-meter div{height:100%;background:var(--yellow);transition:.3s}
+.ph-rank{
+ display:inline-block;padding:10px 18px;
+ background:#193b38;color:var(--green);border-radius:20px;
+ font-weight:bold;margin:10px;
+}
+.ph-score{font-size:48px;color:var(--green);font-weight:bold}
+.ph-check{
+ display:flex;gap:10px;padding:12px;
+ background:var(--panel2);border:1px solid var(--line);
+ border-radius:9px;margin:8px 0;
+}
+.ph-check input{accent-color:var(--green);width:18px;height:18px}
+@media(max-width:700px){
+ .phantom{padding:8px}
+ .ph-box{padding:14px}
+ .ph-nav{grid-template-columns:repeat(4,1fr)}
+}
+</style>
 </head>
 <body>
 
 <header>
-    <a class="logo" href="index.html">CYBER<span>QUEST</span></a>
-    <nav>
-        <a href="index.html">Strona główna</a>
-        <a class="active" href="misje.html">Misje</a>
-        <a href="onas.html">O projekcie</a>
-    </nav>
-    <a href="misje.html" class="nav-button">Wszystkie misje</a>
+<a class="logo" href="index.html">CYBER<span>QUEST</span></a>
+<nav>
+<a href="index.html">Strona główna</a>
+<a class="active" href="misje.html">Misje</a>
+<a href="onas.html">O projekcie</a>
+</nav>
+<a href="misje.html" class="nav-button">Wszystkie misje</a>
 </header>
 
 <main>
 <section class="lesson-hero">
-    <div class="lesson-heading">
-        <p class="subtitle">MISJA 01 • ROZPOZNAWANIE ZAGROŻEŃ</p>
-        <h1>Polowanie na <span>phishing</span></h1>
-        <p>
-            Czy potrafisz rozpoznać oszustwo ukryte w wiadomości?
-            Naucz się wykrywać fałszywe e-maile, SMS-y i podejrzane linki.
-        </p>
-    </div>
-    <div class="lesson-art">🎣</div>
+ <div class="lesson-heading">
+  <p class="subtitle">MISJA 01 • ROZBUDOWANY SYMULATOR</p>
+  <h1>OPERACJA <span>PHANTOM</span></h1>
+  <p>Przeprowadź śledztwo. Odkryj kampanię phishingową. Zabezpiecz użytkowników.</p>
+ </div>
+ <div class="lesson-art">🕵️</div>
 </section>
 
-<section class="lesson-content">
-    <div class="lesson-block">
-        <h2>1. Czym jest phishing?</h2>
-        <p>
-            Phishing to metoda oszustwa internetowego, w której przestępca
-            podszywa się pod zaufaną osobę lub instytucję. Może udawać bank,
-            sklep internetowy, firmę kurierską albo popularny serwis.
-        </p>
-        <p>
-            Celem takiego działania jest nakłonienie użytkownika do
-            przekazania poufnych informacji, takich jak hasło, dane logowania
-            czy dane osobowe.
-        </p>
-    </div>
+<section class="phantom">
 
-    <div class="lesson-block">
-        <h2>2. Jak rozpoznać podejrzaną wiadomość?</h2>
-        <p>Zwróć uwagę na następujące sygnały ostrzegawcze:</p>
-        <ul>
-            <li>Nieznany lub dziwnie wyglądający adres nadawcy.</li>
-            <li>Wiadomość wywołująca presję czasu i strach.</li>
-            <li>Prośba o podanie hasła lub danych osobowych.</li>
-            <li>Link prowadzący do nietypowej domeny.</li>
-            <li>Nieoczekiwany załącznik.</li>
-            <li>Błędy językowe lub nietypowy sposób komunikacji.</li>
-        </ul>
-        <div class="lesson-tip">
-            <strong>Zapamiętaj!</strong>
-            Banki i inne wiarygodne instytucje nie powinny prosić Cię
-            o podanie hasła do konta przez link otrzymany w wiadomości.
-        </div>
-    </div>
-
-    <div class="lesson-block">
-        <h2>3. Przykład z życia</h2>
-        <p>
-            Otrzymujesz SMS: „Twoja paczka została wstrzymana.
-            Dopłać 1,50 zł w ciągu 30 minut, aby ją otrzymać”.
-        </p>
-        <p>
-            Wiadomość zawiera link do strony przypominającej witrynę
-            firmy kurierskiej. Po wejściu na nią użytkownik jest proszony
-            o podanie danych osobowych i płatniczych.
-        </p>
-        <div class="lesson-tip">
-            <strong>Co należy zrobić?</strong>
-            Nie klikaj linku. Sprawdź status przesyłki samodzielnie
-            w oficjalnej aplikacji lub na stronie przewoźnika.
-            Podejrzaną wiadomość zgłoś odpowiednim kanałem.
-        </div>
-    </div>
-</section>
-
-<section class="quiz-section">
-<div class="quiz-container">
-    <p class="subtitle">SPRAWDŹ SWOJĄ WIEDZĘ</p>
-    <h2>Quiz – Polowanie na phishing</h2>
-    <p class="quiz-intro">Odpowiedz na trzy pytania i sprawdź, czy potrafisz wykrywać oszustwa.</p>
-
-    <form class="quiz-form">
-        <div class="quiz-question" data-answer="b" data-explanation="Phishing polega na podszywaniu się pod zaufane osoby lub instytucje.">
-            <h3>1. Czym jest phishing?</h3>
-            <label class="quiz-option"><input type="radio" name="q1" value="a"> Programem do tworzenia haseł.</label>
-            <label class="quiz-option"><input type="radio" name="q1" value="b"> Próbą oszustwa i wyłudzenia informacji.</label>
-            <label class="quiz-option"><input type="radio" name="q1" value="c"> Sposobem na przyspieszenie Internetu.</label>
-            <div class="quiz-feedback"></div>
-        </div>
-
-        <div class="quiz-question" data-answer="c" data-explanation="Nie należy otwierać podejrzanych linków. Najpierw zweryfikuj wiadomość.">
-            <h3>2. Otrzymujesz podejrzany SMS z linkiem. Co robisz?</h3>
-            <label class="quiz-option"><input type="radio" name="q2" value="a"> Klikam, żeby sprawdzić, co się stanie.</label>
-            <label class="quiz-option"><input type="radio" name="q2" value="b"> Przesyłam wiadomość znajomym.</label>
-            <label class="quiz-option"><input type="radio" name="q2" value="c"> Nie klikam i sprawdzam wiadomość innym sposobem.</label>
-            <div class="quiz-feedback"></div>
-        </div>
-
-        <div class="quiz-question" data-answer="a" data-explanation="Nietypowy adres nadawcy może wskazywać na próbę podszywania się pod instytucję.">
-            <h3>3. Co może wskazywać na phishing?</h3>
-            <label class="quiz-option"><input type="radio" name="q3" value="a"> Dziwny adres nadawcy i presja czasu.</label>
-            <label class="quiz-option"><input type="radio" name="q3" value="b"> Wiadomość od znanej osoby, której oczekujesz.</label>
-            <label class="quiz-option"><input type="radio" name="q3" value="c"> Zwykła informacja o pogodzie.</label>
-            <div class="quiz-feedback"></div>
-        </div>
-
-        <button type="submit" class="quiz-submit">Sprawdź odpowiedzi</button>
-        <div class="quiz-result" aria-live="polite"></div>
-    </form>
-
-    <div class="lesson-navigation">
-        <a href="misje.html">← Wszystkie misje</a>
-        <a href="hasla.html">Następna misja: Mistrz haseł →</a>
-    </div>
+<div class="ph-header">
+ <div>
+  <div class="ph-label">CYBERQUEST // SECURITY OPERATIONS CENTER</div>
+  <h2>Stanowisko analityka</h2>
+  <p class="ph-muted">Sprawa PH-2048 • Priorytet: wysoki</p>
+ </div>
+ <div class="ph-stat">
+  ⭐ XP: <strong id="ph-xp">0</strong>
+ </div>
+ <div class="ph-stat">
+  <span>Poziom zagrożenia</span>
+  <strong id="ph-threat">35</strong>/100
+ </div>
 </div>
+
+<div class="ph-bar"><div id="ph-progress"></div></div>
+
+<div class="ph-nav" id="ph-nav">
+ <button class="active" id="nav1">01 Odprawa</button>
+ <button id="nav2">02 Poczta</button>
+ <button id="nav3">03 Strony</button>
+ <button id="nav4">04 Ślady</button>
+ <button id="nav5">05 Dowody</button>
+ <button id="nav6">06 Reakcja</button>
+ <button id="nav7">07 Raport</button>
+</div>
+
+<!-- 1 ODPRAWA -->
+<div class="ph-box" id="stage1">
+ <div class="ph-label">ETAP 01 // CENTRUM DOWODZENIA</div>
+ <div class="ph-icon">🖥️</div>
+ <h2>Nowe zgłoszenie incydentu</h2>
+ <div class="ph-alert">
+  <b>ALERT 08:42 – PILNE</b><br>
+  Kilku uczniów otrzymało wiadomości dotyczące rzekomej blokady kont szkolnych.
+  Jedna osoba zgłosiła podejrzany formularz logowania.
+  Istnieje ryzyko przejęcia danych.
+ </div>
+ <div class="ph-grid">
+  <div class="ph-card"><div class="ph-icon">👤</div><b>Poszkodowany</b><p class="ph-muted">Uczeń klasy VIII</p></div>
+  <div class="ph-card"><div class="ph-icon">📨</div><b>Rodzaj zdarzenia</b><p class="ph-muted">Podejrzenie phishingu</p></div>
+  <div class="ph-card"><div class="ph-icon">🕒</div><b>Początek incydentu</b><p class="ph-muted">08:25</p></div>
+  <div class="ph-card"><div class="ph-icon">⚠️</div><b>Status</b><p class="ph-muted">W trakcie analizy</p></div>
+ </div>
+ <h3>Twoje zadanie</h3>
+ <p>Przeanalizuj materiały, ustal sposób działania oszusta i przygotuj plan reakcji. W trakcie śledztwa możesz korzystać z notatek i podpowiedzi.</p>
+ <div class="ph-actions">
+  <button class="ph-btn" onclick="goStage(2)">Przyjmij sprawę →</button>
+ </div>
+</div>
+
+<!-- 2 POCZTA -->
+<div class="ph-box ph-hidden" id="stage2">
+ <div class="ph-label">ETAP 02 // ANALIZA SKRZYNKI</div>
+ <h2>📨 Skrzynka pocztowa poszkodowanego</h2>
+ <p class="ph-muted">Otwórz wszystkie wiadomości. W każdej podejmij decyzję, czy jest bezpieczna, czy stanowi próbę phishingu. Możesz zmienić decyzję przed zatwierdzeniem.</p>
+ <div class="ph-grid">
+  <div>
+   <h3>Wiadomości odebrane</h3>
+   <div id="mail-list"></div>
+  </div>
+  <div>
+   <h3>Podgląd wiadomości</h3>
+   <div class="ph-card" id="mail-view">Wybierz wiadomość z listy.</div>
+  </div>
+ </div>
+ <div class="ph-actions">
+  <button class="ph-btn" id="mail-submit" onclick="checkMails()" disabled>Zatwierdź analizę</button>
+  <button class="ph-btn secondary" onclick="hint('mail')">💡 Podpowiedź (-5 XP)</button>
+ </div>
+ <div id="mail-result"></div>
+</div>
+
+<!-- 3 STRONY -->
+<div class="ph-box ph-hidden" id="stage3">
+ <div class="ph-label">ETAP 03 // LABORATORIUM STRON</div>
+ <h2>🌐 Analiza podejrzanych witryn</h2>
+ <p class="ph-muted">Otrzymałeś trzy adresy stron. Otwórz każdy w symulowanej przeglądarce i oceń jego wiarygodność.</p>
+ <div class="ph-grid" id="site-list"></div>
+ <div class="ph-card" style="margin-top:15px">
+  <h3>Przeglądarka analityka</h3>
+  <div class="ph-browser" id="browser">
+   <div class="ph-browser-top"><span>● ● ●</span><div class="ph-address" id="browser-address">Wybierz stronę do analizy</div></div>
+   <div class="ph-browser-body" id="browser-body">Podgląd witryny pojawi się tutaj. Jest to bezpieczna symulacja.</div>
+  </div>
+  <h3 style="margin-top:18px">Twoja ocena witryny</h3>
+  <div id="site-choices">
+   <button class="ph-choice" onclick="classifySite('safe')">🟢 Strona wygląda na wiarygodną</button>
+   <button class="ph-choice" onclick="classifySite('fake')">🔴 Strona jest podejrzana</button>
+  </div>
+  <p class="ph-muted" id="site-status">Otwórz stronę, aby rozpocząć analizę.</p>
+ </div>
+ <div class="ph-actions">
+  <button class="ph-btn" id="site-submit" onclick="checkSites()" disabled>Zatwierdź analizę stron</button>
+  <button class="ph-btn secondary" onclick="hint('sites')">💡 Podpowiedź (-5 XP)</button>
+ </div>
+ <div id="site-result"></div>
+</div>
+
+<!-- 4 ŚLADY -->
+<div class="ph-box ph-hidden" id="stage4">
+ <div class="ph-label">ETAP 04 // ANALIZA FORENSYCZNA</div>
+ <h2>🔍 Odtwórz przebieg zdarzeń</h2>
+ <p class="ph-muted">Poniżej znajdują się wpisy z fikcyjnego dziennika aktywności urządzenia. Ustal, które zdarzenia są istotne dla śledztwa.</p>
+ <div class="ph-card">
+  <h3>Dziennik zdarzeń urządzenia</h3>
+  <div class="ph-log"><b>08:12</b> – Otworzono dziennik elektroniczny.</div>
+  <div class="ph-log"><b>08:25</b> – Odebrano wiadomość o blokadzie konta.</div>
+  <div class="ph-log"><b>08:27</b> – Kliknięto odnośnik z wiadomości.</div>
+  <div class="ph-log"><b>08:28</b> – Otworzono stronę logowania.</div>
+  <div class="ph-log"><b>08:29</b> – Wyświetlono formularz loginu i hasła.</div>
+  <div class="ph-log"><b>08:34</b> – Otrzymano newsletter szkolny.</div>
+  <div class="ph-log"><b>08:37</b> – Użytkownik zgłosił podejrzaną wiadomość.</div>
+  <div class="ph-log"><b>08:39</b> – Otrzymano kolejną wiadomość o nietypowym logowaniu.</div>
+ </div>
+ <h3>Wybierz zdarzenia istotne dla śledztwa</h3>
+ <div id="log-options">
+  <label class="ph-check"><input type="checkbox" value="mail"> Odebranie wiadomości o blokadzie konta.</label>
+  <label class="ph-check"><input type="checkbox" value="click"> Kliknięcie odnośnika z wiadomości.</label>
+  <label class="ph-check"><input type="checkbox" value="form"> Otwarcie formularza logowania.</label>
+  <label class="ph-check"><input type="checkbox" value="report"> Zgłoszenie podejrzanej wiadomości.</label>
+  <label class="ph-check"><input type="checkbox" value="newsletter"> Otrzymanie zwykłego newslettera.</label>
+  <label class="ph-check"><input type="checkbox" value="weather"> Sprawdzenie prognozy pogody.</label>
+ </div>
+ <div class="ph-actions">
+  <button class="ph-btn" onclick="checkLogs()" id="log-submit">Przeanalizuj dziennik</button>
+  <button class="ph-btn secondary" onclick="hint('logs')">💡 Podpowiedź (-5 XP)</button>
+ </div>
+ <div id="log-result"></div>
+</div>
+
+<!-- 5 DOWODY -->
+<div class="ph-box ph-hidden" id="stage5">
+ <div class="ph-label">ETAP 05 // TABLICA DOWODÓW</div>
+ <h2>🧩 Połącz fakty</h2>
+ <p class="ph-muted">Masz już materiały z poprzednich etapów. Teraz połącz informacje i odtwórz schemat ataku.</p>
+ <div class="ph-alert">Wskaż, które zdarzenie najlepiej pasuje do danego dowodu. Każda informacja może zostać wykorzystana tylko raz.</div>
+ <div class="ph-board" id="evidence-board">
+  <div class="ph-board-item">
+   <b>📨 Wiadomość z groźbą blokady</b>
+   <select id="ev1">
+    <option value="">Wybierz powiązanie</option>
+    <option value="a">Próba wywołania presji</option>
+    <option value="b">Zwykła informacja</option>
+    <option value="c">Zgłoszenie incydentu</option>
+    <option value="d">Formularz logowania</option>
+   </select>
+  </div>
+  <div class="ph-board-item">
+   <b>🌐 Fałszywa domena</b>
+   <select id="ev2">
+    <option value="">Wybierz powiązanie</option>
+    <option value="a">Próba wywołania presji</option>
+    <option value="b">Podszywanie się pod szkołę</option>
+    <option value="c">Zgłoszenie incydentu</option>
+    <option value="d">Formularz logowania</option>
+   </select>
+  </div>
+  <div class="ph-board-item">
+   <b>🔐 Formularz loginu i hasła</b>
+   <select id="ev3">
+    <option value="">Wybierz powiązanie</option>
+    <option value="a">Próba wywołania presji</option>
+    <option value="b">Zwykła informacja</option>
+    <option value="c">Zgłoszenie incydentu</option>
+    <option value="d">Próba wyłudzenia danych</option>
+   </select>
+  </div>
+  <div class="ph-board-item">
+   <b>🚨 Zgłoszenie ucznia</b>
+   <select id="ev4">
+    <option value="">Wybierz powiązanie</option>
+    <option value="a">Próba wywołania presji</option>
+    <option value="b">Zwykła informacja</option>
+    <option value="c">Wykrycie zagrożenia</option>
+    <option value="d">Formularz logowania</option>
+   </select>
+  </div>
+ </div>
+ <div class="ph-actions">
+  <button class="ph-btn" id="evidence-submit" onclick="checkEvidence()">Zatwierdź tablicę dowodów</button>
+  <button class="ph-btn secondary" onclick="hint('evidence')">💡 Podpowiedź (-5 XP)</button>
+ </div>
+ <div id="evidence-result"></div>
+</div>
+
+<!-- 6 REAKCJA -->
+<div class="ph-box ph-hidden" id="stage6">
+ <div class="ph-label">ETAP 06 // CENTRUM REAGOWANIA</div>
+ <h2>🚨 Zabezpiecz incydent</h2>
+ <div class="ph-alert">
+  <b>NOWY ALERT!</b><br>
+  Zespół otrzymał informację, że użytkownik mógł podać hasło na podejrzanej stronie. W symulacji należy zdecydować, jakie działania wykonać w pierwszej kolejności.
+ </div>
+ <div class="ph-grid">
+  <div class="ph-card">
+   <h3>⏱️ Pozostały czas</h3>
+   <div class="ph-timer" id="timer">90 s</div>
+   <div class="ph-muted">Czas symulacji</div>
+  </div>
+  <div class="ph-card">
+   <h3>⚠️ Poziom zagrożenia</h3>
+   <div class="ph-timer" id="response-threat">35 / 100</div>
+   <div class="ph-muted">Wartość zależna od Twoich decyzji</div>
+  </div>
+ </div>
+ <p>Wybierz działania w odpowiedniej kolejności. Nie wszystkie działania są bezpieczne.</p>
+ <div id="response-options">
+  <button class="ph-choice" onclick="responseAction('report')">1. Zgłoś incydent administratorowi szkoły.</button>
+  <button class="ph-choice" onclick="responseAction('password')">2. Zmień ujawnione hasło przez oficjalny kanał.</button>
+  <button class="ph-choice" onclick="responseAction('mfa')">3. Włącz dodatkowe uwierzytelnianie, jeśli jest dostępne.</button>
+  <button class="ph-choice" onclick="responseAction('ignore')">4. Zignoruj zdarzenie – być może nic się nie stało.</button>
+  <button class="ph-choice" onclick="responseAction('link')">5. Otwórz ponownie podejrzany link, aby sprawdzić, czy działa.</button>
+  <button class="ph-choice" onclick="responseAction('sessions')">6. Wyloguj nieznane sesje i sprawdź aktywność konta.</button>
+ </div>
+ <div class="ph-actions">
+  <button class="ph-btn" id="response-submit" onclick="finishResponse()" disabled>Zakończ reagowanie</button>
+ </div>
+ <div id="response-result"></div>
+</div>
+
+<!-- 7 RAPORT -->
+<div class="ph-box ph-hidden" id="stage7">
+ <div class="ph-label">ETAP 07 // RAPORT KOŃCOWY</div>
+ <div style="text-align:center;padding:20px">
+  <div style="font-size:65px" id="final-medal">🏆</div>
+  <h2 id="final-title">Operacja zakończona</h2>
+  <div class="ph-score" id="final-xp">0 XP</div>
+  <div class="ph-rank" id="final-rank">Analityk</div>
+  <p id="final-description" class="ph-muted"></p>
+ </div>
+ <div class="ph-grid">
+  <div class="ph-card"><b>Wiadomości</b><h2 id="report-mails">0/8</h2></div>
+  <div class="ph-card"><b>Strony</b><h2 id="report-sites">0/3</h2></div>
+  <div class="ph-card"><b>Ślady</b><h2 id="report-logs">0/4</h2></div>
+  <div class="ph-card"><b>Dowody</b><h2 id="report-evidence">0/4</h2></div>
+ </div>
+ <h3>Raport z operacji</h3>
+ <div class="ph-card" id="final-report"></div>
+ <div class="ph-good">
+  <b>Wiedza zdobyta podczas misji</b>
+  <ul>
+   <li>Weryfikowanie adresów nadawców.</li>
+   <li>Rozpoznawanie fałszywych domen i stron.</li>
+   <li>Analiza historii zdarzeń i śladów cyfrowych.</li>
+   <li>Łączenie informacji w celu odtworzenia ataku.</li>
+   <li>Reagowanie na incydenty phishingowe.</li>
+  </ul>
+ </div>
+ <div class="ph-actions">
+  <button class="ph-btn" onclick="resetGame()">Rozpocznij ponownie ↻</button>
+  <a href="misje.html" class="ph-btn secondary">Wszystkie misje</a>
+  <a href="hasla.html" class="ph-btn">Następna misja →</a>
+ </div>
+</div>
+
+<div class="ph-box" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+ <span class="ph-muted">CYBERQUEST // Symulacja edukacyjna</span>
+ <button class="ph-btn secondary" onclick="saveGame()">💾 Zapisz postęp</button>
+</div>
+
 </section>
 </main>
 
 <footer>© 2026 CyberQuest | Ucz się. Odkrywaj. Chroń się.</footer>
+
+<script>
+/* =========================
+   DANE I STAN GRY
+========================= */
+
+const mails=[
+ {id:1,from:"sekretariat@szkola.example",name:"Sekretariat",subject:"Zmiana planu lekcji",time:"08:12",fake:false,body:"Dzień dobry. Informujemy o zmianie planu lekcji. Szczegóły zostaną przekazane przez wychowawcę w dzienniku elektronicznym.",why:"Zwykła informacja organizacyjna, bez żądania danych i podejrzanego odnośnika."},
+ {id:2,from:"admin@szkola-logowanie.example",name:"Administrator",subject:"Pilne! Potwierdź hasło",time:"08:25",fake:true,body:"Twoje konto zostanie zablokowane. Kliknij odnośnik i wpisz login oraz hasło, aby uniknąć utraty dostępu.",why:"Groźba blokady, presja czasu i prośba o dane logowania."},
+ {id:3,from:"biblioteka@szkola.example",name:"Biblioteka",subject:"Przypomnienie o książce",time:"08:31",fake:false,body:"Przypominamy o terminie zwrotu wypożyczonej książki. W razie pytań prosimy o kontakt z biblioteką.",why:"Zwykłe przypomnienie. Nie ma żądania hasła ani presji."},
+ {id:4,from:"pomoc@konto-weryfikacja.example",name:"Centrum bezpieczeństwa",subject:"Wykryto nietypowe logowanie",time:"08:39",fake:true,body:"Natychmiast zaloguj się przez poniższy odnośnik i potwierdź hasło. W przeciwnym razie dostęp zostanie zablokowany.",why:"Nieznany nadawca, żądanie hasła i groźba blokady."},
+ {id:5,from:"wygrana@bonus-nagrody.example",name:"Centrum nagród",subject:"Wygrałeś telefon!",time:"08:44",fake:true,body:"Gratulacje! Wygrałeś telefon. Aby odebrać nagrodę, podaj swoje dane osobowe i kliknij link. Oferta wygasa za 10 minut.",why:"Nieoczekiwana nagroda, żądanie danych i presja czasu."},
+ {id:6,from:"wychowawca@szkola.example",name:"Wychowawca",subject:"Informacja o wycieczce",time:"08:51",fake:false,body:"Przypominamy o spotkaniu dotyczącym wycieczki. Informacje organizacyjne zostaną omówione podczas lekcji.",why:"Wiadomość organizacyjna w ramach scenariusza."},
+ {id:7,from:"security@konto-ucznia.example",name:"Ochrona konta",subject:"Nowe logowanie – sprawdź",time:"09:02",fake:true,body:"Wykryliśmy logowanie z nowego urządzenia. Potwierdź dane przez załączony formularz, aby zachować dostęp.",why:"Niezweryfikowany nadawca i formularz żądający danych."},
+ {id:8,from:"newsletter@gry.example",name:"Klub gracza",subject:"Nowości w grze",time:"09:10",fake:false,body:"W tym tygodniu pojawiły się informacje o aktualizacji gry. Więcej szczegółów znajdziesz na oficjalnej stronie, którą otworzysz samodzielnie.",why:"Zwykła informacja w scenariuszu, bez prośby o hasło."}
+];
+
+const sites=[
+ {id:1,url:"szkola-logowanie.example",fake:true,title:"Panel ucznia",text:"Twoje konto wymaga ponownego potwierdzenia. Zaloguj się, aby uniknąć blokady.",why:"Domena nie została potwierdzona jako oficjalna, a strona wywiera presję i żąda danych."},
+ {id:2,url:"szkola.example",fake:false,title:"Oficjalny panel informacyjny",text:"Witamy. Informacje szkolne są dostępne po wejściu do oficjalnego systemu.",why:"W scenariuszu jest to oficjalny adres szkoły. W prawdziwym życiu adres należy zweryfikować niezależnie."},
+ {id:3,url:"szkola-logowanie-bezpieczenstwo.example",fake:true,title:"Weryfikacja bezpieczeństwa",text:"Wprowadź login i hasło, aby potwierdzić tożsamość. Dostęp zostanie odblokowany po weryfikacji.",why:"Domena jest inna niż oficjalna, a strona próbuje wyłudzić dane."}
+];
+
+let state={
+ xp:0,threat:35,stage:1,
+ mailAnswers:{},mailDone:false,
+ siteAnswers:{},siteDone:false,
+ logsDone:false,evidenceDone:false,
+ response:[],responseDone:false,
+ timer:90,penalties:0
+};
+
+let currentMail=null,currentSite=null;
+let timerInterval=null;
+
+/* =========================
+   PODSTAWOWE FUNKCJE
+========================= */
+
+function el(id){return document.getElementById(id)}
+
+function addXP(n){
+ state.xp=Math.max(0,state.xp+n);
+ el("ph-xp").textContent=state.xp;
+}
+
+function threat(n){
+ state.threat=Math.max(0,Math.min(100,state.threat+n));
+ el("ph-threat").textContent=state.threat;
+ if(el("response-threat"))el("response-threat").textContent=state.threat+" / 100";
+}
+
+function goStage(n){
+ if(n>1 && !completed(n-1)){
+  alert("Najpierw ukończ poprzedni etap.");
+  return;
+ }
+ state.stage=n;
+ for(let i=1;i<=7;i++){
+  el("stage"+i).classList.toggle("ph-hidden",i!==n);
+  el("nav"+i).classList.toggle("active",i===n);
+  el("nav"+i).classList.toggle("done",i<n);
+ }
+ el("ph-progress").style.width=(n/7*100)+"%";
+ if(n===2)buildMails();
+ if(n===3)buildSites();
+ if(n===6)startTimer();
+ window.scrollTo({top:0,behavior:"smooth"});
+ saveGame();
+}
+
+function completed(n){
+ return n===1 ||
+ (n===2 && state.mailDone) ||
+ (n===3 && state.siteDone) ||
+ (n===4 && state.logsDone) ||
+ (n===5 && state.evidenceDone) ||
+ (n===6 && state.responseDone);
+}
+
+function hint(type){
+ const hints={
+  mail:"Zwróć uwagę na żądania haseł, nieznane domeny, nagrody i groźby blokady.",
+  sites:"Sprawdź dokładną nazwę domeny. Sam wygląd i logo strony nie są dowodem autentyczności.",
+  logs:"Najważniejsze są zdarzenia związane z podejrzaną wiadomością, linkiem, formularzem i zgłoszeniem.",
+  evidence:"Groźba ma wywołać presję, fałszywa domena podszywa się pod szkołę, formularz może wyłudzać dane."
+ };
+ addXP(-5);
+ state.penalties++;
+ alert("PODPOWIEDŹ (-5 XP)\n\n"+hints[type]);
+ saveGame();
+}
+
+/* =========================
+   ETAP 2 – POCZTA
+========================= */
+
+function buildMails(){
+ const list=el("mail-list");
+ list.innerHTML="";
+ mails.forEach(m=>{
+  const b=document.createElement("button");
+  b.className="ph-mail";
+  b.id="mail"+m.id;
+  b.innerHTML=`<b>📨 ${m.name}</b><small>${m.from}</small><small>${m.subject} • ${m.time}</small><span class="ph-mail-status" id="mailstatus${m.id}"></span>`;
+  b.onclick=()=>openMail(m.id);
+  list.appendChild(b);
+  if(state.mailAnswers[m.id]!==undefined){
+   el("mailstatus"+m.id).textContent=state.mailAnswers[m.id]?"🔴 Phishing":"🟢 Bezpieczna";
+  }
+ });
+ el("mail-submit").disabled=Object.keys(state.mailAnswers).length!==8 || state.mailDone;
+}
+
+function openMail(id){
+ if(state.mailDone)return;
+ currentMail=id;
+ const m=mails.find(x=>x.id===id);
+ document.querySelectorAll(".ph-mail").forEach(x=>x.classList.remove("active"));
+ el("mail"+id).classList.add("active");
+ el("mail-view").innerHTML=`
+  <h3>${m.name}</h3>
+  <p><b>Od:</b> ${m.from}</p>
+  <p><b>Temat:</b> ${m.subject}</p>
+  <p><b>Godzina:</b> ${m.time}</p><hr>
+  <p>${m.body}</p>
+  <h4>Klasyfikacja wiadomości</h4>
+  <div class="ph-actions">
+   <button class="ph-btn" onclick="classifyMail(false)">🟢 Bezpieczna</button>
+   <button class="ph-btn danger" onclick="classifyMail(true)">🔴 Phishing</button>
+  </div>
+  <p class="ph-muted" id="mail-current-status"></p>`;
+ if(state.mailAnswers[id]!==undefined){
+  el("mail-current-status").textContent="Zapisana decyzja: "+(state.mailAnswers[id]?"Phishing":"Bezpieczna");
+ }
+}
+
+function classifyMail(fake){
+ if(currentMail===null)return;
+ state.mailAnswers[currentMail]=fake;
+ el("mailstatus"+currentMail).textContent=fake?"🔴 Phishing":"🟢 Bezpieczna";
+ el("mail-current-status").textContent="Decyzja zapisana. Możesz ją zmienić przed zatwierdzeniem.";
+ el("mail-submit").disabled=Object.keys(state.mailAnswers).length!==8;
+ saveGame();
+}
+
+function checkMails(){
+ if(state.mailDone)return;
+ let correct=0,html="";
+ mails.forEach(m=>{
+  const ok=state.mailAnswers[m.id]===m.fake;
+  if(ok){correct++;addXP(10)}
+  else threat(4);
+  html+=`<div class="${ok?"ph-good":"ph-bad"}"><b>${m.subject}</b><br>${ok?"✓ Poprawna decyzja":"✗ Niepoprawna decyzja"}<p>Poprawna klasyfikacja: ${m.fake?"Phishing":"Bezpieczna"}</p>${m.why}</div>`;
+ });
+ state.mailDone=true;
+ el("mail-submit").disabled=true;
+ el("mail-result").innerHTML=`<h3>Wynik: ${correct}/8</h3><p>Zdobywasz ${correct*10} XP.</p>${html}<button class="ph-btn" onclick="goStage(3)">Przejdź do analizy stron →</button>`;
+ saveGame();
+}
+
+/* =========================
+   ETAP 3 – STRONY
+========================= */
+
+function buildSites(){
+ el("site-list").innerHTML="";
+ sites.forEach(s=>{
+  const b=document.createElement("button");
+  b.className="ph-mail";
+  b.innerHTML=`<b>🌐 Witryna ${s.id}</b><small>${s.url}</small><span class="ph-mail-status">${state.siteAnswers[s.id]!==undefined?"Decyzja zapisana":""}</span>`;
+  b.onclick=()=>openSite(s.id);
+  el("site-list").appendChild(b);
+ });
+ el("site-submit").disabled=Object.keys(state.siteAnswers).length!==3 || state.siteDone;
+}
+
+function openSite(id){
+ if(state.siteDone)return;
+ currentSite=id;
+ const s=sites.find(x=>x.id===id);
+ el("browser-address").textContent="🔒 https://"+s.url;
+ el("browser-body").innerHTML=`
+  <div style="font-size:30px">🏫</div>
+  <h3>${s.title}</h3>
+  <p>${s.text}</p>
+  <div style="max-width:330px;background:white;padding:14px;border-radius:8px">
+   <b>Login ucznia</b><input disabled placeholder="Wpisz login">
+   <b>Hasło</b><input disabled placeholder="Wpisz hasło">
+   <button disabled>Zaloguj się</button>
+  </div>
+  <p style="font-size:12px">Fikcyjna strona szkolna – symulacja edukacyjna.</p>`;
+ el("site-status").textContent="Analizujesz: "+s.url;
+}
+
+function classifySite(answer){
+ if(currentSite===null || state.siteDone)return;
+ state.siteAnswers[currentSite]=answer==="fake";
+ el("site-status").textContent="Zapisano ocenę witryny. Możesz sprawdzić kolejną.";
+ el("site-submit").disabled=Object.keys(state.siteAnswers).length!==3;
+ saveGame();
+}
+
+function checkSites(){
+ if(state.siteDone)return;
+ let correct=0,html="";
+ sites.forEach(s=>{
+  const ok=state.siteAnswers[s.id]===s.fake;
+  if(ok){correct++;addXP(15)}
+  else threat(5);
+  html+=`<div class="${ok?"ph-good":"ph-bad"}"><b>${s.url}</b><br>${ok?"✓ Dobra ocena":"✗ Błędna ocena"}<p>Poprawna klasyfikacja: ${s.fake?"Podejrzana":"Wiarygodna w tym scenariuszu"}</p>${s.why}</div>`;
+ });
+ state.siteDone=true;
+ el("site-submit").disabled=true;
+ el("site-result").innerHTML=`<h3>Wynik: ${correct}/3</h3>${html}<button class="ph-btn" onclick="goStage(4)">Przejdź do analizy śladów →</button>`;
+ saveGame();
+}
+
+/* =========================
+   ETAP 4 – LOGI
+========================= */
+
+function checkLogs(){
+ if(state.logsDone)return;
+ const correct=["mail","click","form","report"];
+ const selected=[...document.querySelectorAll("#log-options input:checked")].map(x=>x.value);
+ if(selected.length===0){alert("Wybierz zdarzenia.");return}
+ let good=selected.filter(x=>correct.includes(x)).length;
+ let wrong=selected.filter(x=>!correct.includes(x)).length;
+ let missing=correct.filter(x=>!selected.includes(x)).length;
+ let points=Math.max(0,good*10-wrong*5-missing*3);
+ addXP(points);
+ threat(wrong*3);
+ state.logsDone=true;
+ el("log-submit").disabled=true;
+ document.querySelectorAll("#log-options input").forEach(x=>x.disabled=true);
+ el("log-result").innerHTML=`<div class="ph-good"><h3>Analiza zakończona</h3><p>Poprawnie wskazane zdarzenia: ${good}/4</p><p>Pominięte ważne zdarzenia: ${missing}</p><p>Nieistotne wskazania: ${wrong}</p><b>Zdobywasz ${points} XP.</b><hr>Oś czasu wskazuje, że podejrzana wiadomość poprzedziła kliknięcie linku i otwarcie formularza. Zgłoszenie pozwoliło wykryć problem.</div><button class="ph-btn" onclick="goStage(5)">Przejdź do tablicy dowodów →</button>`;
+ saveGame();
+}
+
+/* =========================
+   ETAP 5 – DOWODY
+========================= */
+
+function checkEvidence(){
+ if(state.evidenceDone)return;
+ const answers={ev1:"a",ev2:"b",ev3:"d",ev4:"c"};
+ let correct=0;
+ Object.keys(answers).forEach(id=>{
+  if(el(id).value===answers[id])correct++;
+ });
+ const points=correct*10;
+ addXP(points);
+ state.evidenceDone=true;
+ document.querySelectorAll("#evidence-board select").forEach(x=>x.disabled=true);
+ el("evidence-submit").disabled=true;
+ el("evidence-result").innerHTML=`<div class="${correct===4?"ph-good":"ph-alert"}"><h3>Tablica dowodów: ${correct}/4</h3><p>Zdobywasz ${points} XP.</p><p>Wniosek: oszust wykorzystał wiadomość wywołującą presję, fałszywą domenę i formularz logowania, aby nakłonić użytkownika do ujawnienia danych.</p></div><button class="ph-btn" onclick="goStage(6)">Przejdź do reagowania →</button>`;
+ saveGame();
+}
+
+/* =========================
+   ETAP 6 – REAKCJA
+========================= */
+
+function startTimer(){
+ if(timerInterval || state.responseDone)return;
+ state.timer=90;
+ el("timer").textContent="90 s";
+ timerInterval=setInterval(()=>{
+  if(state.responseDone){clearInterval(timerInterval);timerInterval=null;return}
+  state.timer--;
+  el("timer").textContent=state.timer+" s";
+  if(state.timer<=0){
+   clearInterval(timerInterval);timerInterval=null;
+   finishResponse(true);
+  }
+ },1000);
+}
+
+function responseAction(action){
+ if(state.responseDone || state.response.includes(action))return;
+ state.response.push(action);
+ const buttons=[...document.querySelectorAll("#response-options button")];
+ const index={report:0,password:1,mfa:2,ignore:3,link:4,sessions:5}[action];
+ buttons[index].classList.add("selected");
+ buttons[index].disabled=true;
+ if(action==="ignore" || action==="link")threat(15);
+ else threat(-4);
+ el("response-submit").disabled=false;
+ saveGame();
+}
+
+function finishResponse(timeout=false){
+ if(state.responseDone)return;
+ if(timerInterval){clearInterval(timerInterval);timerInterval=null}
+ const good=["report","password","mfa","sessions"];
+ const chosen=state.response.filter(x=>good.includes(x)).length;
+ const bad=state.response.filter(x=>x==="ignore"||x==="link").length;
+ const missing=good.filter(x=>!state.response.includes(x)).length;
+ let points=Math.max(0,chosen*8-bad*8-missing*2);
+ if(timeout)points=Math.floor(points/2);
+ addXP(points);
+ state.responseDone=true;
+ document.querySelectorAll("#response-options button").forEach(x=>x.disabled=true);
+ el("response-submit").disabled=true;
+ el("response-result").innerHTML=`<div class="${bad===0?"ph-good":"ph-alert"}"><h3>Raport reakcji</h3><p>Bezpieczne działania: ${chosen}/4</p><p>Ryzykowne działania: ${bad}</p><p>Pominięte działania: ${missing}</p><p>${timeout?"Czas minął – otrzymujesz połowę punktów.":"Zakończyłeś symulację."}</p><b>Zdobywasz ${points} XP.</b><hr>Po ujawnieniu hasła należy zmienić je przez oficjalny kanał, zgłosić incydent, sprawdzić aktywne sesje i włączyć dodatkowe uwierzytelnianie.</div><button class="ph-btn" onclick="finishReport()">Przygotuj raport końcowy →</button>`;
+ saveGame();
+}
+
+/* =========================
+   ETAP 7 – RAPORT
+========================= */
+
+function finishReport(){
+ goStage(7);
+ const rank=state.xp>=220?"Mistrz CyberQuest":state.xp>=160?"Ekspert":state.xp>=100?"Analityk":"Rekrut";
+ const medal=state.xp>=220?"🏆":state.xp>=160?"🥇":state.xp>=100?"🥈":"🛡️";
+ el("final-medal").textContent=medal;
+ el("final-title").textContent=state.xp>=220?"Perfekcyjne śledztwo!":"Operacja zakończona!";
+ el("final-xp").textContent=state.xp+" XP";
+ el("final-rank").textContent=rank;
+ el("final-description").textContent="Ukończyłeś siedem etapów operacji PHANTOM.";
+ el("report-mails").textContent=Object.keys(state.mailAnswers).length+"/8";
+ el("report-sites").textContent=Object.keys(state.siteAnswers).length+"/3";
+ el("report-logs").textContent=state.logsDone?"4/4":"0/4";
+ el("report-evidence").textContent=state.evidenceDone?"4/4":"0/4";
+ el("final-report").innerHTML=`
+  <p><b>Sprawa:</b> PH-2048 – kampania phishingowa.</p>
+  <p><b>Metoda ataku:</b> podszywanie się pod instytucję i wyłudzanie danych logowania.</p>
+  <p><b>Wykryte techniki:</b> presja czasu, fałszywa domena, formularz logowania.</p>
+  <p><b>Poziom zagrożenia na koniec:</b> ${state.threat}/100.</p>
+  <p><b>Użyte podpowiedzi:</b> ${state.penalties}.</p>
+  <p><b>Wniosek:</b> podejrzane wiadomości należy weryfikować niezależnie, a incydenty zgłaszać i zabezpieczać konto.</p>`;
+ localStorage.setItem("cyberquest_phantom_completed","true");
+}
+
+/* =========================
+   ZAPIS POSTĘPU
+========================= */
+
+function saveGame(){
+ try{
+  localStorage.setItem("cyberquest_phantom",JSON.stringify(state));
+ }catch(e){}
+}
+
+function loadGame(){
+ try{
+  const saved=localStorage.getItem("cyberquest_phantom");
+  if(saved){
+   const parsed=JSON.parse(saved);
+   if(parsed && typeof parsed==="object"){
+    state={...state,...parsed};
+   }
+  }
+ }catch(e){}
+ el("ph-xp").textContent=state.xp;
+ el("ph-threat").textContent=state.threat;
+}
+
+function resetGame(){
+ if(!confirm("Czy na pewno chcesz rozpocząć operację od nowa? Dotychczasowy zapis zostanie usunięty."))return;
+ localStorage.removeItem("cyberquest_phantom");
+ localStorage.removeItem("cyberquest_phantom_completed");
+ location.reload();
+}
+
+loadGame();
+</script>
+
 </body>
 </html>
